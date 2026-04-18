@@ -1,0 +1,90 @@
+import foto from "../assets/edvan.jpg";
+
+function Sobre() {
+  return (
+    <section style={{ textAlign: "center" }}>
+      <h2>Sobre Mim</h2>
+
+      <img 
+        src={foto} 
+        alt="Foto de Edvan"
+        style={{
+          width: "180px",
+          height: "180px",
+          borderRadius: "50%",
+          objectFit: "cover"
+        }}
+      />
+
+      <p>
+        Meu nome é Edvan, tenho 23 anos e estou fazendo o curso de Desenvolvimento de Sistemas.
+      </p>
+    </section>
+  );
+}
+
+export default Sobre;
+function Projetos() {
+  const projetos = [
+    {
+      titulo: "Portfólio Pessoal",
+      descricao: "Meu site feito com HTML, CSS e JavaScript",
+      link: "https://github.com/edvaszzz98-design"
+    },
+    {
+      titulo: "Projeto de Estudos",
+      descricao: "Sistema simples feito durante o curso",
+      link: "https://github.com/edvaszzz98-design/trabalhoi"
+    }
+  ];
+
+  return (
+    <section>
+      <h2>Meus Projetos</h2>
+
+      <div style={{ display: "flex", gap: "20px", flexWrap: "wrap", justifyContent: "center" }}>
+        {projetos.map((projeto, index) => (
+          <div key={index} style={{
+            border: "1px solid #ccc",
+            padding: "15px",
+            borderRadius: "10px",
+            width: "250px"
+          }}>
+            <h3>{projeto.titulo}</h3>
+            <p>{projeto.descricao}</p>
+            <a href={projeto.link} target="_blank">Ver no GitHub</a>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export default Projetos;
+import Sobre from "./components/Sobre";
+import Projetos from "./components/Projetos";
+
+function App() {
+  return (
+    <div>
+      <header style={{ background: "#222", color: "white", padding: "15px" }}>
+        <h1>Edvan</h1>
+      </header>
+
+      <Sobre />
+      <Projetos />
+
+      <footer style={{ textAlign: "center", marginTop: "20px" }}>
+        © 2026 - Edvan
+      </footer>
+    </div>
+  );
+}
+
+export default App;
+git init
+git add .
+git commit -m "Portfolio React Edvan"
+git branch -M main
+git remote add origin https://github.com/edvaszzz98-design/portfolio-react.git
+git push -u origin main
